@@ -9,10 +9,19 @@
 
 import os
 import glob
+import shutil
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from dotenv import load_dotenv
+from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_community.vectorstores import Chroma
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
 
+
+load_dotenv()  # .env 로드
+assert os.getenv("OPENAI_API_KEY"), "OPENAI_API_KEY가 .env에 없습니다."
 
 def main():
     # ============================================================
@@ -83,10 +92,6 @@ def main():
         print(f"CHUNK #{i+1} | {src} | {page_str} | chars={len(c.page_content)}")
         print("-" * 80)
         print(c.page_content[:1200])  # 너무 길면 잘라서 출력
-
-    print("\n✅✅✅✅✅✅✅✅ Preview complete. ✅✅✅✅✅✅✅")
-
-
 
 if __name__ == "__main__": # 직접 실행일 때만
     main() # main 함수를 실행
